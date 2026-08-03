@@ -1,62 +1,64 @@
-# Dauphine VS Etudiants
+# SDL2 Tower Defense
 
-Jeu de tower defense en C développé dans le cadre d'un projet de licence, utilisant SDL2 pour le rendu graphique.
+*Working title in-game: "Dauphine VS Etudiants"*
 
-Le joueur défend des couloirs face à des vagues d'étudiants en plaçant des tourelles aux emplacements stratégiques. Le jeu propose 5 niveaux de difficulté croissante, dont un mode infini, avec système de sauvegarde de partie et classement des meilleurs scores par niveau.
+A tower defense game written in C with SDL2, built as a university project. The engine handles manual memory management, linked-list based entity tracking, a turn state machine, 2D rendering, and a save/load system — no external game engine involved.
 
-## Fonctionnalités
+The player defends lanes against waves of enemies by placing towers at strategic positions. The game includes 5 levels of increasing difficulty, including an infinite mode with randomized enemy generation, a save/resume system, and a per-level leaderboard of best scores.
 
-- 6 types de tourelles aux coûts et effets différents
-- Génération de vagues d'ennemis par niveau, avec un mode infini à génération aléatoire
-- Sauvegarde / reprise de partie en cours
-- Classement des 10 meilleurs scores par niveau
-- Animations (sprites), effets visuels (explosions, feu), interface de menu et de pause
+## Features
 
-## Prérequis
+- 6 tower types with distinct costs and effects
+- Per-level enemy wave generation, plus an infinite mode with randomized spawns
+- Save / resume an in-progress game
+- Top-10 leaderboard per level
+- Sprite animations, visual effects (explosions, fire), menu and pause screens
 
-Le jeu nécessite SDL2 et SDL2_ttf.
+## Requirements
 
-**Ubuntu / Debian :**
+The game requires SDL2 and SDL2_ttf.
+
+**Ubuntu / Debian:**
 ```
 sudo apt install libsdl2-2.0-0 libsdl2-ttf-2.0-0 libsdl2-dev libsdl2-ttf-dev
 ```
 
-**macOS (Homebrew) :**
+**macOS (Homebrew):**
 ```
 brew install sdl2 sdl2_ttf pkg-config
 ```
 
-## Compilation et lancement
+## Build and run
 
 ```
 make
 ```
 
-Cela compile le projet puis lance `./main.exe`. Pour recompiler sans lancer le jeu :
+This builds the project and launches `./main.exe`. To build without running:
 
 ```
 make main.exe
 ```
 
-Pour nettoyer le binaire compilé :
+To remove the compiled binary:
 
 ```
 make clean
 ```
 
-La compilation s'appuie sur `pkg-config` pour localiser SDL2/SDL2_ttf, ce qui la rend portable entre Linux et macOS sans chemin d'inclusion codé en dur.
+The build uses `pkg-config` to locate SDL2/SDL2_ttf, making it portable between Linux and macOS without hardcoded include paths.
 
-## Structure du projet
+## Project structure
 
 ```
-main.c            point d'entrée, boucle de jeu principale
-scr/              implémentation (étudiants, tourelles, projectiles, graphismes, sauvegarde)
-headers/          déclarations correspondantes
-assets/           sprites et images (BMP)
-fonts/            polices utilisées pour l'interface
-niveaux/          configuration de chaque niveau et fichiers de meilleurs scores
+main.c            entry point, main game loop
+scr/              implementation (entities, towers, projectiles, graphics, save system)
+headers/          corresponding declarations
+assets/           sprites and images (BMP)
+fonts/            fonts used in the UI
+niveaux/          per-level configuration and leaderboard files
 ```
 
-## Notes techniques
+## Technical notes
 
-Les assets sont au format BMP non compressé plutôt que PNG : ce choix a été fait après des difficultés rencontrées avec SDL2_image sur l'environnement de développement d'origine, `SDL_LoadBMP` étant disponible nativement dans SDL2 sans dépendance supplémentaire.
+Assets are stored as uncompressed BMP rather than PNG: this choice was made after running into issues with SDL2_image on the original development environment, since `SDL_LoadBMP` is available natively in SDL2 with no extra dependency.
